@@ -1,0 +1,10 @@
+{
+  // Azure DevOps MCP Server. Docs: https://github.com/microsoft/azure-devops-mcp
+  "servers": {
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp", "NESDigitalSOC", "-d", "work-items"],
+    }
+  }
+}
