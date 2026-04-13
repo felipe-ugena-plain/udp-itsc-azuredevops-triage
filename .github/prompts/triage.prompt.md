@@ -1,7 +1,7 @@
 ---
 name: triage
 description: "Triage UDP PBI work items in Azure DevOps: categorize as Access Permissions or Onboarding, validate completeness, and flag items missing required information."
-tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, todo]
+tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, create_file, read_file, apply_patch, todo]
 ---
 
 # UDP PBI Work Item Triage
@@ -69,3 +69,9 @@ After building the summary:
 1. **Incomplete items** — List the specific information that needs to be requested from the submitter.
 2. **Items without Request Priority** (from CSOC Product Group Management) — Highlight these separately so the team can assign a priority.
 3. **Other / Uncategorized items** — Flag for manual review with a brief note on why they could not be categorized.
+
+## Step 6 — Save Results
+
+- Save the triage output to `results/YYYY-MM-DD.md` using the current date.
+- If the file does not exist, create it.
+- If the file already exists, update it with the latest Step 4 summary table and Step 5 recommendations.
