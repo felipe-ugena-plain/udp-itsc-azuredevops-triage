@@ -12,9 +12,14 @@ Retrieve all work items of type **"UDP PBI"** using the Azure DevOps MCP server 
 
 ## Step 1 — Retrieve Work Items
 
-- Use `ado/wit_get_query_results_by_id` with query ID **`595dd501-a900-4c0e-8f05-c08acbf96c8a`** to retrieve all work items from the saved query.
+- First call `ado/wit_get_query` for query ID **`595dd501-a900-4c0e-8f05-c08acbf96c8a`** to inspect the query metadata (including query type and WIQL).
+- Then call `ado/wit_get_query_results_by_id` with the same query ID to retrieve results.
+- If the query is **Flat**, collect IDs directly from the returned work items.
+- If the query is **Tree** or **OneHop**, extract IDs from link relations (`source.id` and `target.id`) and de-duplicate.
+- If no IDs are returned but the query is valid, run `ado/wit_query_by_wiql` using the WIQL from `ado/wit_get_query`, then collect IDs from the WIQL results.
 - For each work item returned, use `ado/wit_get_work_item` (with `expand: "fields"`) to retrieve the full details including title, description, and **Request Priority**.
 - For bulk retrieval, prefer `ado/wit_get_work_items_batch_by_ids` to fetch multiple items at once.
+- If the query WIQL uses dynamic identity filters (for example `@Me`) and returns zero items, note this in the output and treat it as a potential identity-context mismatch between interactive user credentials and MCP execution context.
 - For items that do **not** have a **Request Priority** set, note they belong to the project **"CSOC Product Group Management"**.
 - **Filter out** any work items whose state is **Done**, **Discarded**, **In Progress**, **Completed**, or **On Hold**. Only triage items in actionable states (e.g., **New**, **Ready**).
 
