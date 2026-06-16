@@ -1,7 +1,7 @@
 ---
 name: udp-access-review
 description: "Triage UDP PBI data access request work items in Azure DevOps: identify data access requests and validate their status for review."
-tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, ado/wit_query_by_wiql, create_file, read_file, apply_patch, todo]
+tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, ado/wit_query_by_wiql, create_file, read_file, apply_patch, ado/wit_update_work_item, ado/wit_add_work_item_comment, todo]
 ---
 
 # UDP PBI Work Item Data Access Request Triage
@@ -14,7 +14,7 @@ Retrieve all work items of type **"UDP PBI"** using the Azure DevOps MCP server,
 
 Execute the following branches strictly in this numbered order:
 
-1. **Inspect the query.** Call `ado/wit_get_query` for query ID **`900fb5ed-a3e2-4c1c-aacd-6c7809877d27`** to read the query metadata (including query type and WIQL). If `ado/wit_get_query` returns an error (for example, query ID not found or permission denied), stop processing and output a single error message explaining that the query could not be retrieved, including the error details. Do not produce a summary table.
+1. **Inspect the query.** Call `ado/wit_get_query` for query ID **`ad606417-e7f3-4e1b-a791-269f5ab5f673`** to read the query metadata (including query type and WIQL). If `ado/wit_get_query` returns an error (for example, query ID not found or permission denied), stop processing and output a single error message explaining that the query could not be retrieved, including the error details. Do not produce a summary table.
 2. **Paginate until complete.** Call `ado/wit_get_query_results_by_id` with the same query ID to retrieve results. If it returns a continuation token or indicates the result is truncated, repeat the call with the token until all pages are collected before proceeding. If `ado/wit_get_query_results_by_id` returns an error, stop processing and output a single error message explaining that the query could not be retrieved, including the error details. Do not produce a summary table.
 3. **Extract IDs by query type.** If the query is **Flat**, collect IDs directly from the returned work items. If the query is **Tree** or **OneHop**, extract IDs from link relations (`source.id` and `target.id`) and de-duplicate.
 4. **Zero-results fallback.** If no IDs are returned after pagination but the query is valid, run `ado/wit_query_by_wiql` using the WIQL from `ado/wit_get_query`, then collect IDs from the WIQL results. If the query WIQL uses dynamic identity filters (for example `@Me`) and returns zero items, note this in the output and treat it as a potential identity-context mismatch between interactive user credentials and MCP execution context.
@@ -108,3 +108,18 @@ For each work item, produce a row in a summary table using a todo list:
 | ID | Title | Ready / User missing / Asset missing / All missing / Error | None when Ready; otherwise list missing fields (User(s) or Group(s), Asset(s) or Resource(s)); for Error use None | Additional notes or context (for Error, include the error message) |
 
 Always print a markdown table in chat, even when zero matches are found (in which case the table will just contain the header row with no data rows).
+
+## Step 5 - Change Item State
+
+For each work item, change its State property value in Azure DevOps following the Status obtained from the verdict of the previous step. 
+
+Validation Scope (Important)
+- State changes should be applied only to items that were successfully fetched and processed. If fetching a work item resulted in an error, do not attempt to change its state, as it may require manual review.
+- Do not create or use new states. Only use existing states that are already defined in the work item type.
+
+Decision & action rules:
+- Ready → State: "Defined"
+- User missing → State: "OnHold", also add a comment to the work item mentioning that the user/group information is missing and needs to be provided for review.
+- Asset missing → State: "OnHold", also add a comment to the work item mentioning that the asset/resource information is missing and needs to be provided for review.
+- All missing → State: "OnHold", also add a comment to the work item mentioning that both user/group and asset/resource information are missing and need to be provided for review.
+- Error → do not change State property
