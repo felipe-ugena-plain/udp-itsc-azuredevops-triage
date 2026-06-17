@@ -1,0 +1,11 @@
+flowchart LR
+    A[Data access request] --> B{Assets?}
+    A --> C{Groups?}
+    B -- Yes --> D{Approval?}
+    B -- No --> E[Request more info]
+    C -- No --> E
+    D -- No --> E
+    E --> F{Complete?}
+    F -- Yes --> G[Grant]
+    F -- No --> E
+    D -- Yes --> G

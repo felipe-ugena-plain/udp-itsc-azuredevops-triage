@@ -7,6 +7,7 @@ This repository contains a GitHub Copilot Chat prompt for triaging **UDP PBI** w
 ## Repository Structure
 
 - `.github/prompts/triage.prompt.md` — Reusable Copilot prompt that drives the triage workflow (invoke via Copilot Chat with `/triage`)
+- `.github/prompts/udp-dar-stats.prompt.md` — Reusable Copilot prompt that gathers data access request (DAR) statistics from completed UDP PBI work items (invoke via Copilot Chat with `/udp-dar-stats`)
 - `.vscode/mcp.json` — Configures the Azure DevOps MCP server (`ado`) scoped to the `NESDigitalSOC` organization with `work-items` capability
 
 ## MCP Server
@@ -37,4 +38,6 @@ When editing the prompt, preserve the table format in Step 4 and the `tools:` fr
 
 ## Results Convention
 
-Completed triage runs are saved under `results/` as `YYYY-MM-DD.md`. Each file contains the Step 4 summary table and Step 5 recommendations. When running a new triage, save output here following the same naming pattern.
+Completed triage runs (`/triage`) are saved under `results/` as `YYYY-MM-DD.md`. Each file contains the Step 4 summary table and Step 5 recommendations. When running a new triage, save output here following the same naming pattern.
+
+Completed DAR statistics runs (`/udp-dar-stats`) are saved under `results/dar-stats/` as `YYYY-MM-DD-HHmmss.md` using the current date and time. Each file contains the Step 4 summary table, the Step 5 monthly distribution sections (ordered oldest-to-newest, `MMM YYYY` headers), and the Step 6 overall summary.
