@@ -1,7 +1,7 @@
 ---
 name: udp-dar-stats
 description: "Triage UDP PBI data access request completed work items in Azure DevOps: identify data access requests, classify their completeness and gather statistics for review."
-tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, ado/wit_query_by_wiql, create_file, read_file, apply_patch, ado/wit_update_work_item, ado/wit_add_work_item_comment, todo]
+tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, ado/wit_query_by_wiql, edit/createFile, read/readFile, ado/wit_update_work_item, ado/wit_add_work_item_comment, todo]
 ---
 
 # UDP PBI Work Item Data Access Request Statistics
@@ -27,7 +27,7 @@ Do not filter results by work item state; include all states returned by the que
 ### Date fields and Time to Solve
 
 - **Creation Date.** Read `System.CreatedDate` for each work item. This field is always present from the query.
-- **Closed Date.** Read `Microsoft.VSTS.Common.ClosedDate`. If that field is absent or null, fall back to `System.ClosedDate`. If neither is present, treat the Closed Date as missing (the item is not yet resolved).
+- **Closed Date.** Read `Microsoft.VSTS.Common.ClosedDate`. If that field is absent or null, treat the Closed Date as missing (the item is not yet resolved).
 - **Time to Solve (days).** Compute the difference `Closed Date − Creation Date` expressed in days:
   - If a Closed Date is present, compute a non-negative day delta and round to 1 decimal place. If the raw delta is negative (data anomaly), record `0` and add a note.
   - If the Closed Date is missing, set `Time to Solve (days) = N/A` and note that the item is unresolved. Rows with `N/A` are excluded from every average resolution-time calculation.
@@ -115,8 +115,6 @@ For each work item, produce a row in a summary table using a todo list:
 | Work Item ID | Title | Status | Creation Date | Closed Date | Time to Solve (days) | Missing Information | Notes |
 |---|---|---|---|---|---|---|---|
 | ID | Title | Ready / User missing / Asset missing / All missing / Error | YYYY-MM-DD | YYYY-MM-DD or N/A | Number rounded to 1 decimal, or N/A | None when Ready; otherwise list missing fields (User(s) or Group(s), Asset(s) or Resource(s)); for Error use None | Additional notes or context (for Error, include the error message) |
-
-Always print a markdown table in chat, even when zero matches are found (in which case the table will just contain the header row with no data rows).
 
 ## Step 5 — Monthly Distribution
 

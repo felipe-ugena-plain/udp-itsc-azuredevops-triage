@@ -1,7 +1,7 @@
 ---
 name: udp-access-review
 description: "Triage UDP PBI data access request work items in Azure DevOps: identify data access requests and validate their status for review."
-tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, ado/wit_query_by_wiql, create_file, read_file, apply_patch, ado/wit_update_work_item, ado/wit_add_work_item_comment, todo]
+tools: [ado/wit_get_query, ado/wit_get_query_results_by_id, ado/wit_get_work_item, ado/wit_get_work_item_type, ado/wit_get_work_items_batch_by_ids, ado/wit_get_work_items_for_iteration, ado/wit_link_work_item_to_pull_request, ado/wit_list_backlog_work_items, ado/wit_list_backlogs, ado/wit_list_work_item_comments, ado/wit_list_work_item_revisions, ado/wit_query_by_wiql, ado/wit_update_work_item, ado/wit_add_work_item_comment, todo]
 ---
 
 # UDP PBI Work Item Data Access Request Triage
