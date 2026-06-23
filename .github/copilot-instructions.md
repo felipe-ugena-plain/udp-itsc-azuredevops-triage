@@ -7,7 +7,8 @@ This repository contains a GitHub Copilot Chat prompt for triaging **UDP PBI** w
 ## Repository Structure
 
 - `.github/prompts/triage.prompt.md` — Reusable Copilot prompt that drives the triage workflow (invoke via Copilot Chat with `/triage`)
-- `.github/prompts/udp-dar-stats.prompt.md` — Reusable Copilot prompt that gathers data access request (DAR) statistics from completed UDP PBI work items (invoke via Copilot Chat with `/udp-dar-stats`)
+- `.github/skills/udp-access-review/SKILL.md` — Copilot skill that triages UDP PBI data access request work items: identifies data access requests, validates completeness, summarizes results, and updates work item state (invoke via Copilot Chat with `/udp-access-review` or let Copilot auto-discover it)
+- `.github/skills/udp-dar-stats/SKILL.md` — Copilot skill that gathers data access request (DAR) statistics from completed UDP PBI work items: classifies completeness, computes time-to-solve, and produces monthly and overall statistics (invoke via Copilot Chat with `/udp-dar-stats` or let Copilot auto-discover it)
 - `.vscode/mcp.json` — Configures the Azure DevOps MCP server (`ado`) scoped to the `NESDigitalSOC` organization with `work-items` capability
 
 ## MCP Server
